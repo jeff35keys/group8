@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>G8 ExamPrep Pro - Interactive Exam Preparation</title>
+
+    <!-- Fonts and Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- App Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar overlay backdrop (mobile) -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Login Page -->
+        <div class="auth-page active" id="loginPage">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <div class="logo">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>G8 ExamPrep Pro</span>
+                        </div>
+                        <h2>Welcome Back!</h2>
+                        <p>Sign in to continue your learning journey</p>
+                    </div>
+
+                    <form class="auth-form" id="loginForm">
+                        <div class="form-group">
+                            <label for="email">
+                                <i class="fas fa-envelope"></i> Email
+                            </label>
+                            <input type="email" id="email" placeholder="Enter your email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">
+                                <i class="fas fa-lock"></i> Password
+                            </label>
+                            <input type="password" id="password" placeholder="Enter your password" required>
+                            <button type="button" class="password-toggle">
+                                <i class="far fa-eye"></i>
+                            </button>
+                        </div>
+
+                        <div class="form-options">
+                            <a href="#" class="forgot-link" onclick="forgotPassword(event)">Forgot Password?</a>
+                        </div>
+
+                        <button type="submit" class="auth-btn">Sign In</button>
+                    </form>
+
+                    <div class="auth-footer">
+                        <p>Don't have an account? <a href="#" id="showRegister">Sign Up</a></p>
+                    </div>
+                </div>
+
+                <div class="auth-image">
+                    <div class="auth-image-content">
+                        <h3>Your Personal Exam Preparation Assistant</h3>
+                        <ul>
+                            <li><i class="fas fa-check-circle"></i> 60+ Practice Quizzes</li>
+                            <li><i class="fas fa-check-circle"></i> Smart Flashcards</li>
+                            <li><i class="fas fa-check-circle"></i> Progress Tracking</li>
+                            <li><i class="fas fa-check-circle"></i> Spaced Repetition</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register Page -->
+        <div class="auth-page" id="registerPage">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <div class="logo">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>G8 ExamPrep Pro</span>
+                        </div>
+                        <h2>Create Account</h2>
+                        <p>Start your exam preparation today</p>
+                    </div>
+
+                    <form class="auth-form" id="registerForm">
+                        <div class="form-group">
+                            <label for="regUsername">
+                                <i class="fas fa-user"></i> Username
+                            </label>
+                            <input type="text" id="regUsername" placeholder="Choose a username" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="regEmail">
+                                <i class="fas fa-envelope"></i> Email
+                            </label>
+                            <input type="email" id="regEmail" placeholder="Enter your email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="regPassword">
+                                <i class="fas fa-lock"></i> Password
+                            </label>
+                            <input type="password" id="regPassword" placeholder="Create a password" required>
+                            <div class="password-strength">
+                                <div class="strength-bar"></div>
+                                <div class="strength-bar"></div>
+                                <div class="strength-bar"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="regConfirmPassword">
+                                <i class="fas fa-lock"></i> Confirm Password
+                            </label>
+                            <input type="password" id="regConfirmPassword" placeholder="Confirm your password" required>
+                        </div>
+
+                        <div class="terms-checkbox">
+                            <label class="checkbox-container">
+                                <input type="checkbox" required>
+                                <span class="checkmark"></span>
+                                I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="auth-btn">Create Account</button>
+                    </form>
+
+                    <div class="auth-footer">
+                        <p>Already have an account? <a href="#" id="showLogin">Sign In</a></p>
+                    </div>
+                </div>
+
+                <div class="auth-image">
+                    <div class="auth-image-content">
+                        <h3>Join Thousands of Successful Students</h3>
+                        <div class="stats-mini">
+                            <div class="stat-item">
+                                <span class="stat-number">10k+</span>
+                                <span class="stat-label">Active Users</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">95%</span>
+                                <span class="stat-label">Success Rate</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Auth Loading Overlay — shown while Supabase resolves the session -->
+        <div id="authLoadingOverlay" style="position:fixed;inset:0;z-index:99999;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;">
+            <i class="fas fa-graduation-cap" style="font-size:2.5rem;color:#2E7D32"></i>
+            <div style="width:40px;height:40px;border:4px solid #e0e0e0;border-top-color:#2E7D32;border-radius:50%;animation:spin 0.8s linear infinite"></div>
+            <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+        </div>
+
+        <!-- Main App (hidden until auth is resolved) -->
+        <div class="main-app" id="mainApp" style="display:none">
+            <!-- Desktop Top Navbar (visible ≥769px) -->
+            <nav class="desktop-navbar" id="desktopNavbar">
+                <a href="#" class="nav-logo" onclick="return false;">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>G8 ExamPrep Pro</span>
+                </a>
+                <ul class="desktop-nav-links" id="desktopNavLinks">
+                    <li class="active">
+                        <a href="#" class="nav-link" data-page="dashboard">
+                            <i class="fas fa-home"></i> Dashboard
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link" data-page="quizzes">
+                            <i class="fas fa-question-circle"></i> Quizzes
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link" data-page="flashcards">
+                            <i class="fas fa-layer-group"></i> Flashcards
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link" data-page="progress">
+                            <i class="fas fa-chart-line"></i> Progress
+                        </a>
+                    </li>
+                    <li id="adminNavDesktop" style="display:none;">
+                        <a href="#" class="nav-link" data-page="admin">
+                            <i class="fas fa-user-shield"></i> Admin
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link" data-page="settings">
+                            <i class="fas fa-cog"></i> Settings
+                        </a>
+                    </li>
+                </ul>
+                <div class="nav-user-section">
+                    <button class="nav-icon-btn" id="navSearchBtn" title="Search (Ctrl+K)">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="nav-icon-btn" id="navBellBtn" title="Notifications" style="position:relative">
+                        <i class="fas fa-bell"></i>
+                        <span class="notif-badge" id="notifBadge">3</span>
+                    </button>
+                    <span class="nav-user-name" id="navUserName">Student</span>
+                    <img src="https://ui-avatars.com/api/?name=User&background=2E7D32&color=fff&size=72" alt="User" class="nav-avatar" id="navAvatar">
+                    <button class="nav-logout-btn" id="navLogoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </nav>
+
+            <!-- Mobile Top Bar -->
+            <div class="mobile-topbar" id="mobileTopbar">
+                <button class="hamburger" id="hamburgerBtn" aria-label="Open menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="mobile-logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>G8 ExamPrep</span>
+                </div>
+                <div style="width:40px"></div>
+                <button class="btn-icon" id="logoutHeaderBtn" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span class="btn-text">Logout</span>
+                </button>
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>G8 ExamPrep Pro</span>
+                    </div>
+                    <button class="sidebar-toggle" id="sidebarToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <img src="https://ui-avatars.com/api/?name=John+Doe&background=2E7D32&color=fff" alt="User">
+                    </div>
+                    <div class="user-details">
+                        <h4>John Doe</h4>
+                        <p>Student</p>
+                    </div>
+                    <div class="streak-badge">
+                        <i class="fas fa-fire"></i>
+                        <span>7</span>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <ul>
+                        <li class="active">
+                            <a href="#" class="nav-link" data-page="dashboard">
+                                <i class="fas fa-home"></i><span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-link" data-page="quizzes">
+                                <i class="fas fa-question-circle"></i><span>Quizzes</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-link" data-page="flashcards">
+                                <i class="fas fa-layer-group"></i><span>Flashcards</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-link" data-page="progress">
+                                <i class="fas fa-chart-line"></i><span>Progress</span>
+                            </a>
+                        </li>
+                        <li id="adminNav" style="display:none;">
+                            <a href="#" class="nav-link" data-page="admin">
+                                <i class="fas fa-user-shield"></i><span>Admin</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="nav-link" data-page="settings">
+                                <i class="fas fa-cog"></i><span>Settings</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <div class="daily-goal">
+                        <div class="goal-label">
+                            <span>Daily Goal</span>
+                            <span>20/30 min</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 67%"></div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <div class="main-content-wrapper" style="width:100%">
+            <main class="main-content">
+
+                <!-- Dashboard Page -->
+                <section class="page active" id="dashboard">
+                    <div class="page-header">
+                        <h1>Dashboard</h1>
+                        <div class="header-actions">
+                            <button class="btn-icon" id="dashBellBtn" title="Notifications" style="position:relative">
+                                <i class="fas fa-bell"></i>
+                                <span class="notif-badge" id="dashNotifBadge">3</span>
+                            </button>
+                            <button class="btn-icon" id="dashSearchBtn" title="Search (Ctrl+K)">
+                                <i class="fas fa-search"></i>
+                            </button>
+                            <button class="btn-icon logoutHeaderBtn" title="Logout">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span class="btn-text">Logout</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="welcome-banner">
+                        <div class="welcome-text">
+                            <h2>Welcome back, <span id="welcomeName">there</span>! 👋</h2>
+                            <p>Ready to continue your learning journey? You're doing great!</p>
+                        </div>
+                        <div class="welcome-stats">
+                            <div class="stat">
+                                <span class="stat-value" id="dashStreakValue">0</span>
+                                <span class="stat-label">Day Streak 🔥</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-book-open"></i></div>
+                            <div class="stat-content">
+                                <span class="stat-label">Quizzes Taken</span>
+                                <span class="stat-value" id="dashQuizzesTaken">0</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                            <div class="stat-content">
+                                <span class="stat-label">Accuracy</span>
+                                <span class="stat-value" id="dashAccuracy">0%</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                            <div class="stat-content">
+                                <span class="stat-label">Time Spent</span>
+                                <span class="stat-value" id="dashTimeSpent">0h</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fas fa-layer-group"></i></div>
+                            <div class="stat-content">
+                                <span class="stat-label">Flashcards Reviewed</span>
+                                <span class="stat-value" id="dashFlashcards">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3>Progress Over Time</h3>
+                            <select class="chart-filter" id="progressTimeFilter">
+                                <option value="7">Last 7 days</option>
+                                <option value="30">Last 30 days</option>
+                                <option value="90">Last 3 months</option>
+                            </select>
+                        </div>
+                        <div class="chart">
+                            <canvas id="progressChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="subjects-grid">
+                        <div class="subject-card">
+                            <div class="subject-header maths">
+                                <i class="fas fa-calculator"></i>
+                                <h4>Mathematics</h4>
+                            </div>
+                            <div class="subject-progress">
+                                <div class="progress-info">
+                                    <span>Progress</span>
+                                    <span id="mathsProgress">0%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress" id="mathsProgressBar" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div class="subject-stats">
+                                <span id="mathsAccuracy"><i class="fas fa-star"></i> 0% Accuracy</span>
+                                <span id="mathsTime"><i class="fas fa-clock"></i> 0h</span>
+                            </div>
+                        </div>
+
+                        <div class="subject-card">
+                            <div class="subject-header english">
+                                <i class="fas fa-book"></i>
+                                <h4>English</h4>
+                            </div>
+                            <div class="subject-progress">
+                                <div class="progress-info">
+                                    <span>Progress</span>
+                                    <span id="englishProgress">0%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress" id="englishProgressBar" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div class="subject-stats">
+                                <span id="englishAccuracy"><i class="fas fa-star"></i> 0% Accuracy</span>
+                                <span id="englishTime"><i class="fas fa-clock"></i> 0h</span>
+                            </div>
+                        </div>
+
+                        <div class="subject-card">
+                            <div class="subject-header cs">
+                                <i class="fas fa-laptop-code"></i>
+                                <h4>Computer Science</h4>
+                            </div>
+                            <div class="subject-progress">
+                                <div class="progress-info">
+                                    <span>Progress</span>
+                                    <span id="csProgress">0%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress" id="csProgressBar" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div class="subject-stats">
+                                <span id="csAccuracy"><i class="fas fa-star"></i> 0% Accuracy</span>
+                                <span id="csTime"><i class="fas fa-clock"></i> 0h</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-activity">
+                        <h3>Recent Activity</h3>
+                        <div class="activity-list" id="activityList"></div>
+                    </div>
+                </section>
+
+                <!-- Quizzes Page -->
+                <section class="page" id="quizzes">
+                    <div class="page-header">
+                        <h1>Practice Quizzes</h1>
+                        <div class="header-actions">
+                            <button class="btn-primary" onclick="startNewQuiz()">
+                                <i class="fas fa-plus"></i> <span>Take Quiz</span>
+                            </button>
+                            <button class="btn-icon logoutHeaderBtn" title="Logout">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span class="btn-text">Logout</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="filters-bar">
+                        <div class="filter-group">
+                            <select class="filter-select" id="subjectFilter">
+                                <option value="all">All Subjects</option>
+                                <option value="maths">Mathematics</option>
+                                <option value="english">English</option>
+                                <option value="cs">Computer Science</option>
+                            </select>
+                            <select class="filter-select" id="difficultyFilter">
+                                <option value="all">All Difficulties</option>
+                                <option value="easy">Easy</option>
+                                <option value="medium">Medium</option>
+                                <option value="hard">Hard</option>
+                            </select>
+                        </div>
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="quizSearch" placeholder="Search quizzes...">
+                        </div>
+                    </div>
+
+                    <div class="quiz-grid" id="quizGrid"></div>
+                </section>
+
+                <!-- Quiz Interface -->
+                <div class="quiz-interface" id="quizInterface" style="display: none;">
+                    <div class="quiz-header">
+                        <div class="quiz-info">
+                            <h2 id="quizTitle">Algebra Basics</h2>
+                            <span class="subject-badge maths" id="quizSubject">Mathematics</span>
+                            <span class="difficulty-badge easy" id="quizDifficulty">Easy</span>
+                        </div>
+                        <div class="quiz-timer" id="quizTimer">
+                            <i class="far fa-clock"></i>
+                            <span id="timer">15:00</span>
+                        </div>
+                        <div class="quiz-progress">
+                            <span>Question <span id="currentQuestion">1</span>/<span id="totalQuestions">10</span></span>
+                            <div class="progress-bar">
+                                <div class="progress" id="questionProgress" style="width: 10%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="question-container">
+                        <div class="question-card">
+                            <h3 id="questionText">Loading question...</h3>
+                            <div class="options-grid" id="optionsContainer"></div>
+                            <div class="question-navigation">
+                                <button class="btn-secondary" id="prevBtn" disabled>
+                                    <i class="fas fa-chevron-left"></i> Previous
+                                </button>
+                                <button class="btn-primary" id="nextBtn">
+                                    Next <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quiz Results -->
+                <div class="quiz-results" id="quizResults" style="display: none;">
+                    <div class="results-card">
+                        <div class="results-header">
+                            <i class="fas fa-trophy"></i>
+                            <h2>Quiz Completed!</h2>
+                            <p>Here's how you performed</p>
+                        </div>
+
+                        <div class="score-circle">
+                            <svg viewBox="0 0 36 36" class="circular-chart">
+                                <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                <path class="circle" id="scoreCircle" stroke-dasharray="0, 100"
+                                    d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                <text x="18" y="20.35" class="percentage" id="scorePercentage">0%</text>
+                            </svg>
+                        </div>
+
+                        <div class="results-stats">
+                            <div class="result-stat">
+                                <span class="stat-label">Correct Answers</span>
+                                <span class="stat-value" id="correctAnswers">0/10</span>
+                            </div>
+                            <div class="result-stat">
+                                <span class="stat-label">Time Spent</span>
+                                <span class="stat-value" id="timeSpent">00:00</span>
+                            </div>
+                            <div class="result-stat">
+                                <span class="stat-label">Accuracy</span>
+                                <span class="stat-value" id="accuracy">0%</span>
+                            </div>
+                        </div>
+
+                        <div class="results-actions">
+                            <button class="btn-secondary" onclick="retryQuiz()">
+                                <i class="fas fa-redo"></i> Retry Quiz
+                            </button>
+                            <button class="btn-primary" onclick="backToDashboard()">
+                                <i class="fas fa-home"></i> Back to Dashboard
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flashcards Page -->
+                <section class="page" id="flashcards">
+                    <div class="page-header">
+                        <h1>Flashcard Decks</h1>
+                        <div class="header-actions">
+                            <button class="btn-primary" id="createFlashcardBtn">
+                                <i class="fas fa-plus"></i> New Deck
+                            </button>
+                            <button class="btn-icon logoutHeaderBtn" title="Logout">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span class="btn-text">Logout</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="deck-filters">
+                        <div class="filter-tabs">
+                            <button class="filter-tab active" data-filter="all">All Decks</button>
+                            <button class="filter-tab" data-filter="maths">Mathematics</button>
+                            <button class="filter-tab" data-filter="english">English</button>
+                            <button class="filter-tab" data-filter="cs">Computer Science</button>
+                        </div>
+                    </div>
+
+                    <div class="deck-grid" id="deckGrid"></div>
+                </section>
+
+                <!-- Study Interface -->
+                <div id="studyInterface" style="display:none; padding: 20px;">
+                    <div class="study-interface">
+                        <div class="study-header">
+                            <button class="btn-secondary" onclick="closeStudy()" style="margin-bottom:10px">
+                                <i class="fas fa-arrow-left"></i> Back to Decks
+                            </button>
+                            <h2 id="studyDeckTitle" style="margin-bottom:8px"></h2>
+                            <div class="study-progress">
+                                <span style="color:var(--text-secondary);font-size:0.9rem">
+                                    Card <strong id="currentCard">1</strong> of <strong id="totalCards">10</strong>
+                                </span>
+                                <div class="progress-bar" style="margin-top:8px">
+                                    <div class="progress" id="cardProgress" style="width:10%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flashcard-container">
+                            <div class="flashcard" id="flashcard" onclick="flipCard()">
+                                <div class="flashcard-inner">
+                                    <div class="flashcard-front" id="cardFront">
+                                        <h3>Tap to load</h3>
+                                    </div>
+                                    <div class="flashcard-back" id="cardBack">
+                                        <h3></h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p style="text-align:center;color:var(--text-secondary);margin:12px 0;font-size:0.9rem">
+                            <i class="fas fa-hand-pointer" style="color:var(--primary-color);margin-right:6px"></i>
+                            Tap the card to reveal the answer, then rate yourself
+                        </p>
+
+                        <div class="study-controls">
+                            <button class="btn-review" id="hardBtn" onclick="reviewCard('hard')">
+                                <i class="fas fa-times-circle"></i> Hard
+                            </button>
+                            <button class="btn-review" id="goodBtn" onclick="reviewCard('good')">
+                                <i class="fas fa-check-circle"></i> Good
+                            </button>
+                            <button class="btn-review" id="easyBtn" onclick="reviewCard('easy')">
+                                <i class="fas fa-star"></i> Easy
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Page -->
+                <section class="page" id="progress">
+                    <div class="page-header">
+                        <h1>Progress Tracking</h1>
+                        <div class="header-actions">
+                            <select class="time-filter" id="progressTimeFilterPage">
+                                <option value="7">Last 7 days</option>
+                                <option value="30" selected>Last 30 days</option>
+                                <option value="90">Last 3 months</option>
+                                <option value="365">All Time</option>
+                            </select>
+                            <button class="btn-icon logoutHeaderBtn" title="Logout">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span class="btn-text">Logout</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="progress-overview">
+                        <div class="overview-card">
+                            <div class="overview-icon"><i class="fas fa-calendar-check"></i></div>
+                            <div class="overview-content">
+                                <span class="overview-label">Study Streak</span>
+                                <span class="overview-value" id="streakValue">12 days</span>
+                                <span class="overview-trend positive" id="streakTrend">
+                                    <i class="fas fa-arrow-up"></i> +2 from last week
+                                </span>
+                            </div>
+                        </div>
+                        <div class="overview-card">
+                            <div class="overview-icon"><i class="fas fa-chart-pie"></i></div>
+                            <div class="overview-content">
+                                <span class="overview-label">Avg. Accuracy</span>
+                                <span class="overview-value" id="accuracyValue">78%</span>
+                                <span class="overview-trend positive" id="accuracyTrend">
+                                    <i class="fas fa-arrow-up"></i> +5% improvement
+                                </span>
+                            </div>
+                        </div>
+                        <div class="overview-card">
+                            <div class="overview-icon"><i class="fas fa-clock"></i></div>
+                            <div class="overview-content">
+                                <span class="overview-label">Total Study Time</span>
+                                <span class="overview-value" id="timeValue">24.5h</span>
+                                <span class="overview-trend" id="timeTrend">
+                                    <i class="fas fa-minus"></i> On track
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="charts-grid">
+                        <div class="chart-card">
+                            <h3>Performance by Subject</h3>
+                            <div class="subject-performance" id="subjectPerformance"></div>
+                        </div>
+                        <div class="chart-card">
+                            <h3>Quiz History</h3>
+                            <div class="quiz-history" id="quizHistory"></div>
+                        </div>
+                    </div>
+
+                    <div class="weak-topics">
+                        <h3>Areas for Improvement</h3>
+                        <div class="topics-grid" id="weakTopics"></div>
+                    </div>
+                </section>
+
+                <!-- Settings Page -->
+                <section class="page" id="settings">
+                    <div class="page-header">
+                        <h1>Settings</h1>
+                        <div class="header-actions">
+                            <button class="btn-icon logoutHeaderBtn" title="Logout">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span class="btn-text">Logout</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="settings-container">
+                        <div class="settings-sidebar">
+                            <ul>
+                                <li class="active"><a href="#" onclick="showSettings('profile', event)">Profile</a></li>
+                                <li><a href="#" onclick="showSettings('goals', event)">Study Goals</a></li>
+                                <li><a href="#" onclick="showSettings('notifications', event)">Notifications</a></li>
+                                <li><a href="#" onclick="showSettings('appearance', event)">Appearance</a></li>
+                                <li><a href="#" onclick="showSettings('privacy', event)">Privacy & Security</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="settings-content">
+                            <div class="settings-section active" id="profileSettings">
+                                <h3>Profile Information</h3>
+                                <div class="avatar-upload">
+                                    <img src="https://ui-avatars.com/api/?name=User&size=100" alt="Profile" id="settingsAvatar">
+                                    <button class="btn-change-avatar" onclick="changeAvatar()">Change Photo</button>
+                                </div>
+                                <div class="form-group">
+                                    <label>Username</label>
+                                    <input type="text" value="" class="form-input" id="profileUsername">
+                                </div>
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" value="" class="form-input" id="profileEmail">
+                                </div>
+                                <button id="saveProfileBtn" class="btn-primary">Save Changes</button>
+                            </div>
+
+                            <div class="settings-section" id="goalsSettings">
+                                <h3>Study Goals</h3>
+                                <div class="goal-setting">
+                                    <label>Daily Study Time (minutes)</label>
+                                    <input type="range" min="15" max="180" value="30" class="slider" id="dailyGoalSlider" oninput="updateGoalValue(this.value)">
+                                    <span class="goal-value" id="dailyGoalValue">30 minutes</span>
+                                </div>
+                                <div class="goal-setting">
+                                    <label>Weekly Quiz Target</label>
+                                    <input type="number" value="5" class="number-input" id="weeklyQuizTarget" min="1" max="50">
+                                </div>
+                                <div class="goal-setting">
+                                    <label>Flashcard Reviews per Day</label>
+                                    <input type="number" value="20" class="number-input" id="dailyCardTarget" min="1" max="200">
+                                </div>
+                                <button class="btn-primary" onclick="saveGoals()">Update Goals</button>
+                            </div>
+
+                            <div class="settings-section" id="notificationsSettings">
+                                <h3>Notification Preferences</h3>
+                                <div class="form-group">
+                                    <label class="checkbox-container">
+                                        <input type="checkbox" id="notifStudy" checked>
+                                        <span class="checkmark"></span>
+                                        Daily study reminders
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    <label class="checkbox-container">
+                                        <input type="checkbox" id="notifQuiz" checked>
+                                        <span class="checkmark"></span>
+                                        Quiz completion notifications
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    <label class="checkbox-container">
+                                        <input type="checkbox" id="notifFlash" checked>
+                                        <span class="checkmark"></span>
+                                        Flashcard review reminders
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    <label class="checkbox-container">
+                                        <input type="checkbox" id="notifEmail">
+                                        <span class="checkmark"></span>
+                                        Email summaries
+                                    </label>
+                                </div>
+                                <button class="btn-primary" onclick="saveNotifications()">Save Preferences</button>
+                            </div>
+
+                            <div class="settings-section" id="appearanceSettings">
+                                <h3>Appearance</h3>
+                                <div class="form-group">
+                                    <label>Theme</label>
+                                    <select class="form-input" id="themeSelect">
+                                        <option value="light">Light</option>
+                                        <option value="dark">Dark</option>
+                                        <option value="system">System default</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Font Size</label>
+                                    <select class="form-input" id="fontSizeSelect">
+                                        <option value="small">Small</option>
+                                        <option value="medium" selected>Medium</option>
+                                        <option value="large">Large</option>
+                                    </select>
+                                </div>
+                                <div style="margin-top:16px;padding:12px;background:var(--background);border-radius:var(--border-radius);font-size:0.9rem;color:var(--text-secondary);">
+                                    <i class="fas fa-eye" style="margin-right:8px;color:var(--primary-color)"></i>
+                                    Preview updates live as you change options above.
+                                </div>
+                                <button class="btn-primary" style="margin-top:16px" onclick="saveAppearance()">Apply Changes</button>
+                            </div>
+
+                            <div class="settings-section" id="privacySettings">
+                                <h3>Privacy & Security</h3>
+                                <div class="form-group">
+                                    <label>Change Password</label>
+                                    <input type="password" placeholder="Current password" class="form-input" id="currentPassword" style="margin-bottom:10px">
+                                    <input type="password" placeholder="New password" class="form-input" id="newPassword" style="margin-bottom:10px">
+                                    <input type="password" placeholder="Confirm new password" class="form-input" id="confirmNewPassword">
+                                </div>
+                                <button class="btn-primary" style="margin-top:16px" onclick="updatePassword()">Update Password</button>
+                                <hr style="margin:24px 0;border-color:var(--border-color)">
+                                <h4 style="margin-bottom:12px;color:var(--error)">Danger Zone</h4>
+                                <button class="btn-secondary" style="border-color:var(--error);color:var(--error)" onclick="clearAllData()">Clear All My Data</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Admin Page -->
+                <section class="page" id="admin">
+                    <div class="page-header">
+                        <h1><i class="fas fa-user-shield" style="margin-right:10px;color:var(--secondary-color)"></i>Admin Dashboard</h1>
+                        <div class="header-actions">
+                            <button class="btn-icon logoutHeaderBtn" title="Logout">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span class="btn-text">Logout</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="admin-grid">
+                        <div class="admin-stat-card">
+                            <div class="admin-stat-icon green"><i class="fas fa-users"></i></div>
+                            <div class="admin-stat-info">
+                                <h4>Total Users</h4>
+                                <span id="adminTotalUsers">—</span>
+                            </div>
+                        </div>
+                        <div class="admin-stat-card">
+                            <div class="admin-stat-icon blue"><i class="fas fa-book-open"></i></div>
+                            <div class="admin-stat-info">
+                                <h4>Quizzes Taken</h4>
+                                <span id="adminTotalQuizzes">—</span>
+                            </div>
+                        </div>
+                        <div class="admin-stat-card">
+                            <div class="admin-stat-icon orange"><i class="fas fa-chart-bar"></i></div>
+                            <div class="admin-stat-info">
+                                <h4>Avg. Score</h4>
+                                <span id="adminAvgScore">—</span>
+                            </div>
+                        </div>
+                        <div class="admin-stat-card">
+                            <div class="admin-stat-icon red"><i class="fas fa-layer-group"></i></div>
+                            <div class="admin-stat-info">
+                                <h4>Total Flashcard Reviews</h4>
+                                <span id="adminTotalFlash">—</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-table-section">
+                        <div class="admin-actions-bar">
+                            <h3>Registered Users</h3>
+                            <div class="admin-search">
+                                <i class="fas fa-search" style="color:var(--text-secondary)"></i>
+                                <input type="text" id="adminUserSearch" placeholder="Search users…" oninput="filterAdminUsers(this.value)">
+                            </div>
+                            <button class="btn-primary" onclick="loadAdminData()" style="padding:8px 16px;font-size:0.88rem">
+                                <i class="fas fa-sync-alt"></i> Refresh
+                            </button>
+                        </div>
+                        <table class="admin-table" id="adminUsersTable">
+                            <thead>
+                                <tr>
+                                    <th>Username</th><th>Email</th><th>Role</th><th>Joined</th><th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminUsersBody">
+                                <tr><td colspan="5" style="text-align:center;color:var(--text-secondary);padding:30px">Loading users…</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="admin-table-section">
+                        <h3>Recent Quiz Activity</h3>
+                        <table class="admin-table" id="adminScoresTable">
+                            <thead>
+                                <tr>
+                                    <th>User</th><th>Subject</th><th>Difficulty</th><th>Score</th><th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminScoresBody">
+                                <tr><td colspan="5" style="text-align:center;color:var(--text-secondary);padding:30px">Loading scores…</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </main>
+            </div><!-- end .main-content-wrapper -->
+        </div>
+    </div>
+
+    <!-- Create Flashcard Modal -->
+    <div class="modal" id="createFlashcardModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Flashcard Deck</h3>
+                <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="createDeckForm">
+                    <div class="form-group">
+                        <label>Deck Name</label>
+                        <input type="text" placeholder="e.g., Algebra Formulas" id="deckName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <select id="deckSubject" required>
+                            <option value="maths">Mathematics</option>
+                            <option value="english">English</option>
+                            <option value="cs">Computer Science</option>
+                            <option value="general">General</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Description (Optional)</label>
+                        <textarea rows="3" placeholder="Describe what this deck covers..." id="deckDescription"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Initial Cards</label>
+                        <textarea rows="5" placeholder="Enter cards in format: Question | Answer (one per line)" id="deckCards"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+                <button class="btn-primary" onclick="createDeck()">Create Deck</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div class="modal" id="forgotPasswordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-key" style="margin-right:8px;color:var(--primary-color)"></i>Reset Password</h3>
+                <button class="modal-close" onclick="document.getElementById('forgotPasswordModal').classList.remove('active')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p style="color:var(--text-secondary);margin-bottom:20px;font-size:0.95rem">
+                    Enter your email address and we'll send you a link to reset your password.
+                </p>
+                <div class="form-group">
+                    <label for="forgotPasswordEmail">
+                        <i class="fas fa-envelope"></i> Email Address
+                    </label>
+                    <input type="email" id="forgotPasswordEmail" placeholder="Enter your email" autocomplete="email">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="document.getElementById('forgotPasswordModal').classList.remove('active')">Cancel</button>
+                <button class="btn-primary" id="forgotPasswordSubmitBtn" onclick="submitForgotPassword()">
+                    <i class="fas fa-paper-plane"></i> Send Reset Link
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Global Search Overlay -->
+    <div class="search-overlay" id="searchOverlay" onclick="closeSearch(event)">
+        <div class="search-modal-box" onclick="event.stopPropagation()">
+            <div class="search-input-wrap">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search quizzes, flashcards, pages…" autocomplete="off" oninput="runSearch(this.value)">
+                <span class="search-kbd" onclick="closeSearch()">Esc</span>
+            </div>
+            <div class="search-results-list" id="searchResultsList">
+                <div class="search-section-label">Quick Navigation</div>
+                <a class="search-result-item" onclick="navTo('dashboard'); closeSearch()">
+                    <div class="search-result-icon page"><i class="fas fa-home"></i></div>
+                    <div class="search-result-text"><strong>Dashboard</strong><small>Overview &amp; activity</small></div>
+                </a>
+                <a class="search-result-item" onclick="navTo('quizzes'); closeSearch()">
+                    <div class="search-result-icon page"><i class="fas fa-question-circle"></i></div>
+                    <div class="search-result-text"><strong>Quizzes</strong><small>Practice tests</small></div>
+                </a>
+                <a class="search-result-item" onclick="navTo('flashcards'); closeSearch()">
+                    <div class="search-result-icon page"><i class="fas fa-layer-group"></i></div>
+                    <div class="search-result-text"><strong>Flashcards</strong><small>Study decks</small></div>
+                </a>
+                <a class="search-result-item" onclick="navTo('progress'); closeSearch()">
+                    <div class="search-result-icon page"><i class="fas fa-chart-line"></i></div>
+                    <div class="search-result-text"><strong>Progress</strong><small>Stats &amp; analytics</small></div>
+                </a>
+                <a class="search-result-item" onclick="navTo('settings'); closeSearch()">
+                    <div class="search-result-icon page"><i class="fas fa-cog"></i></div>
+                    <div class="search-result-text"><strong>Settings</strong><small>Profile, appearance, security</small></div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications Panel -->
+    <div class="notif-panel" id="notifPanel">
+        <div class="notif-panel-header">
+            <h4><i class="fas fa-bell" style="margin-right:8px;color:var(--primary-color)"></i>Notifications</h4>
+            <button class="notif-mark-all" onclick="markAllNotifRead()">Mark all read</button>
+        </div>
+        <div class="notif-list" id="notifList">
+            <div class="notif-item unread">
+                <span class="notif-dot"></span>
+                <div class="notif-icon-wrap streak"><i class="fas fa-fire"></i></div>
+                <div class="notif-body">
+                    <strong>🔥 Keep your streak!</strong>
+                    <p>You're on a 7-day streak. Complete a quiz today to keep it going.</p>
+                    <span class="notif-time">Just now</span>
+                </div>
+            </div>
+            <div class="notif-item unread">
+                <span class="notif-dot"></span>
+                <div class="notif-icon-wrap quiz"><i class="fas fa-trophy"></i></div>
+                <div class="notif-body">
+                    <strong>New quiz available</strong>
+                    <p>Try the new "Quadratic Equations" quiz in Mathematics.</p>
+                    <span class="notif-time">2 hours ago</span>
+                </div>
+            </div>
+            <div class="notif-item unread">
+                <span class="notif-dot"></span>
+                <div class="notif-icon-wrap flash"><i class="fas fa-layer-group"></i></div>
+                <div class="notif-body">
+                    <strong>Flashcards due for review</strong>
+                    <p>You have 10 cards due in your Vocabulary deck.</p>
+                    <span class="notif-time">5 hours ago</span>
+                </div>
+            </div>
+            <div class="notif-item read">
+                <span class="notif-dot"></span>
+                <div class="notif-icon-wrap tip"><i class="fas fa-lightbulb"></i></div>
+                <div class="notif-body">
+                    <strong>Study tip</strong>
+                    <p>Spacing your revision across multiple sessions improves retention by up to 40%.</p>
+                    <span class="notif-time">Yesterday</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- External Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- App Script -->
+    <script src="app.js"></script>
+</body>
+</html>
